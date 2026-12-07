@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "name": "latam-kyb-lookup",
+  "title": "LatAm KYB & Tax-Risk Lookup [Beta: 100% MX 69-B + Sample]",
+  "description": "Deterministic, Zero-LLM KYB & tax-risk lookup for LatAm legal entities: 100% Mexico SAT 69-B (EFOS ghost-company list) + verified sample registries for Brazil (CNPJ incl. 2026 alphanumeric), Colombia (RUES), and Chile (SII). Official provenance & LGPD / Chile Law 21.719 privacy firewall. Free beta.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 2048,
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "../..",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "KYB results",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {"fields": ["lookup_status", "country", "tax_id_formatted", "legal_name", "status", "risk_score", "privacy_redacted"]},
+          "display": {"component": "table"}
+        }
+      }
+    }
+  }
+}

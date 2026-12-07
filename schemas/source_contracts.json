@@ -1,0 +1,101 @@
+{
+  "_doc": "Deterministic source contracts (llm-mapper pattern without LLM). mode=exact: same names, same order. mode=superset: required names must exist, extras tolerated. mode=positional: headerless file, exact column count + regex probes. Probes are checked on up to 2000 real rows and must match >= min_match_ratio.",
+  "version": "2026-11-20",
+  "min_match_ratio": 0.98,
+  "sources": {
+    "mx_sat_69b": {
+      "country": "MX",
+      "url": "http://omawww.sat.gob.mx/cifras_sat/Documents/Listado_Completo_69-B.csv",
+      "encoding": "cp1252",
+      "delimiter": ",",
+      "mode": "exact",
+      "columns": ["No", "RFC", "Nombre del Contribuyente", "Situación del contribuyente",
+        "Número y fecha de oficio global de presunción SAT", "Publicación página SAT presuntos",
+        "Número y fecha de oficio global de presunción DOF", "Publicación DOF presuntos",
+        "Número y fecha de oficio global de contribuyentes que desvirtuaron SAT", "Publicación página SAT desvirtuados",
+        "Número y fecha de oficio global de contribuyentes que desvirtuaron DOF", "Publicación DOF desvirtuados",
+        "Número y fecha de oficio global de definitivos SAT", "Publicación página SAT definitivos",
+        "Número y fecha de oficio global de definitivos DOF", "Publicación DOF definitivos",
+        "Número y fecha de oficio global de sentencia favorable SAT", "Publicación página SAT sentencia favorable",
+        "Número y fecha de oficio global de sentencia favorable DOF", "Publicación DOF sentencia favorable"],
+      "probes": {"RFC": "^[A-ZÑ&]{3,4}\\d{6}[A-Z0-9]{3}$", "Situación del contribuyente": "^(Definitivo|Presunto|Desvirtuado|Sentencia Favorable)$"}
+    },
+    "co_rues": {
+      "country": "CO",
+      "url": "https://www.datos.gov.co/resource/c82u-588k.json",
+      "encoding": "utf-8",
+      "mode": "superset",
+      "columns": ["codigo_camara", "camara_comercio", "matricula", "razon_social", "sigla", "clase_identificacion",
+        "nit", "digito_verificacion", "cod_ciiu_act_econ_pri", "fecha_matricula", "fecha_cancelacion",
+        "organizacion_juridica", "categoria_matricula", "estado_matricula", "ultimo_ano_renovado", "fecha_actualizacion"],
+      "probes": {"nit": "^\\d{5,15}$", "digito_verificacion": "^\\d?$", "fecha_matricula": "^\\d{8}$"}
+    },
+    "cl_sii_nombres": {
+      "country": "CL",
+      "url": "https://www.sii.cl/estadisticas/nominas/PUB_NOMBRES_PJ.zip",
+      "encoding": "utf-8",
+      "delimiter": "\t",
+      "mode": "exact",
+      "columns": ["RUT", "DV", "COD_SUBTIPO", "RAZON_SOCIAL", "FECHA_INICIO_VIG", "FECHA_TG_VIG"],
+      "probes": {"RUT": "^\\d{6,9}$", "DV": "^[0-9K]$", "COD_SUBTIPO": "^\\d{3}$", "FECHA_INICIO_VIG": "^(\\d{2}-\\d{2}-\\d{4})?$"}
+    },
+    "cl_sii_actecos": {
+      "country": "CL",
+      "url": "https://www.sii.cl/estadisticas/nominas/PUB_NOM_ACTECOS.zip",
+      "encoding": "utf-8",
+      "delimiter": "\t",
+      "mode": "exact",
+      "columns": ["RUT", "DV", "CODIGO ACTIVIDAD", "DESC. ACTIVIDAD ECONOMICA", "FECHA", "AFECTA A IVA", "CATEGORIA TRIBUTARIA"],
+      "probes": {"RUT": "^\\d{6,9}$", "CODIGO ACTIVIDAD": "^\\d{5,6}$"}
+    },
+    "cl_sii_direcciones": {
+      "country": "CL",
+      "url": "https://www.sii.cl/estadisticas/nominas/PUB_NOM_DIRECCIONES.zip",
+      "encoding": "utf-8",
+      "delimiter": "\t",
+      "mode": "exact",
+      "columns": ["RUT", "DV", "VIGENCIA", "FECHA", "TIPO_DIRECCION", "CALLE", "NUMERO", "BLOQUE", "DEPARTAMENTO", "VILLA_POBLACION", "CIUDAD", "COMUNA", "REGION"],
+      "probes": {"RUT": "^\\d{6,9}$", "VIGENCIA": "^[SN]$"}
+    },
+    "br_rfb_empresas": {
+      "country": "BR",
+      "url": "https://arquivos.receitafederal.gov.br/public.php/dav/files/gn672Ad4CF8N6TK/Dados/Cadastros/CNPJ/{month}/Empresas{shard}.zip",
+      "encoding": "latin-1",
+      "delimiter": ";",
+      "mode": "positional",
+      "columns": ["cnpj_basico", "razao_social", "natureza_juridica", "qualificacao_responsavel", "capital_social", "porte", "ente_federativo"],
+      "probes": {"cnpj_basico": "^\\d{8}$", "natureza_juridica": "^\\d{4}$"}
+    },
+    "br_rfb_estabelecimentos": {
+      "country": "BR",
+      "url": "https://arquivos.receitafederal.gov.br/public.php/dav/files/gn672Ad4CF8N6TK/Dados/Cadastros/CNPJ/{month}/Estabelecimentos{shard}.zip",
+      "encoding": "latin-1",
+      "delimiter": ";",
+      "mode": "positional",
+      "columns": ["cnpj_basico", "cnpj_ordem", "cnpj_dv", "identificador_matriz_filial", "nome_fantasia", "situacao_cadastral",
+        "data_situacao_cadastral", "motivo_situacao_cadastral", "nome_cidade_exterior", "pais", "data_inicio_atividade",
+        "cnae_fiscal_principal", "cnae_fiscal_secundaria", "tipo_logradouro", "logradouro", "numero", "complemento", "bairro",
+        "cep", "uf", "municipio", "ddd_1", "telefone_1", "ddd_2", "telefone_2", "ddd_fax", "fax", "correio_eletronico",
+        "situacao_especial", "data_situacao_especial"],
+      "probes": {"cnpj_basico": "^\\d{8}$", "cnpj_ordem": "^\\d{4}$", "cnpj_dv": "^\\d{2}$", "situacao_cadastral": "^0[1-8]$", "uf": "^([A-Z]{2}|)$"}
+    },
+    "br_rfb_simples": {
+      "country": "BR",
+      "url": "https://arquivos.receitafederal.gov.br/public.php/dav/files/gn672Ad4CF8N6TK/Dados/Cadastros/CNPJ/{month}/Simples.zip",
+      "encoding": "latin-1",
+      "delimiter": ";",
+      "mode": "positional",
+      "columns": ["cnpj_basico", "opcao_simples", "data_opcao_simples", "data_exclusao_simples", "opcao_mei", "data_opcao_mei", "data_exclusao_mei"],
+      "probes": {"cnpj_basico": "^\\d{8}$", "opcao_mei": "^[SN]?$"}
+    },
+    "br_rfb_lookup": {
+      "country": "BR",
+      "url": "https://arquivos.receitafederal.gov.br/public.php/dav/files/gn672Ad4CF8N6TK/Dados/Cadastros/CNPJ/{month}/{table}.zip",
+      "encoding": "latin-1",
+      "delimiter": ";",
+      "mode": "positional",
+      "columns": ["codigo", "descricao"],
+      "probes": {"codigo": "^\\d{1,7}$"}
+    }
+  }
+}

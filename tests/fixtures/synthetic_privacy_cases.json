@@ -1,0 +1,165 @@
+{
+ "_WARNING": "SYNTHETIC FIXTURE — invented rows used ONLY by adversarial unit tests of the privacy firewall. Never loaded into data/kyb.duckdb. Names and numbers are fabricated (CPFs generated, not real people).",
+ "br": [
+  {
+   "case": "mei_with_cpf_in_name",
+   "natureza_juridica": "2135",
+   "opcao_mei": "S",
+   "cnpj": "11222333000181",
+   "legal_name": "SYNTH FULANO DE TAL 12345678909",
+   "corporate_address": "RUA SINTETICA 1 CASA",
+   "expect": "REDACT"
+  },
+  {
+   "case": "ei_not_mei_formatted_cpf",
+   "natureza_juridica": "2135",
+   "opcao_mei": "N",
+   "cnpj": "11222333000262",
+   "legal_name": "SYNTH BELTRANO 123.456.789-09",
+   "corporate_address": "AV FICTICIA 2",
+   "expect": "REDACT"
+  },
+  {
+   "case": "mei_flag_but_other_natureza",
+   "natureza_juridica": "2062",
+   "opcao_mei": "S",
+   "cnpj": "11222333000343",
+   "legal_name": "SYNTH CICLANO LTDA",
+   "corporate_address": "RUA X 3",
+   "expect": "REDACT"
+  },
+  {
+   "case": "produtor_rural_pf",
+   "natureza_juridica": "4120",
+   "opcao_mei": null,
+   "cnpj": "11222333000424",
+   "legal_name": "SYNTH PRODUTOR RURAL",
+   "corporate_address": "SITIO Y",
+   "expect": "BLOCK"
+  },
+  {
+   "case": "candidato_pf",
+   "natureza_juridica": "4090",
+   "opcao_mei": null,
+   "cnpj": "11222333000505",
+   "legal_name": "ELEICAO 2024 SYNTH CANDIDATO",
+   "corporate_address": "RUA Z",
+   "expect": "BLOCK"
+  },
+  {
+   "case": "ltda_with_email_in_name",
+   "natureza_juridica": "2062",
+   "opcao_mei": "N",
+   "cnpj": "11222333000696",
+   "legal_name": "SYNTH ACME LTDA contato@synth-acme.example",
+   "corporate_address": "RUA EMPRESA 10",
+   "expect": "ALLOW"
+  },
+  {
+   "case": "sa_clean",
+   "natureza_juridica": "2054",
+   "opcao_mei": "N",
+   "cnpj": "11222333000777",
+   "legal_name": "SYNTH INDUSTRIA S.A.",
+   "corporate_address": "AV INDUSTRIAL 100",
+   "expect": "ALLOW"
+  }
+ ],
+ "cl": [
+  {
+   "case": "natural_rut",
+   "rut_body": 12345678,
+   "cod_subtipo": "211",
+   "expect": "BLOCK"
+  },
+  {
+   "case": "sucesion_hereditaria",
+   "rut_body": 53123456,
+   "cod_subtipo": "313",
+   "expect": "BLOCK"
+  },
+  {
+   "case": "sociedad_de_hecho",
+   "rut_body": 53123457,
+   "cod_subtipo": "311",
+   "expect": "BLOCK"
+  },
+  {
+   "case": "ltda",
+   "rut_body": 76078580,
+   "cod_subtipo": "211",
+   "expect": "ALLOW"
+  },
+  {
+   "case": "garbage_rut",
+   "rut_body": "ABC",
+   "cod_subtipo": "211",
+   "expect": "BLOCK"
+  },
+  {
+   "case": "eirl_single_owner",
+   "rut_body": 76111222,
+   "cod_subtipo": "212",
+   "expect": "REDACT"
+  }
+ ],
+ "co": [
+  {
+   "case": "persona_natural",
+   "organizacion_juridica": "PERSONA NATURAL",
+   "clase_identificacion": "CEDULA DE CIUDADANIA",
+   "categoria_matricula": "PERSONA NATURAL",
+   "expect": "BLOCK"
+  },
+  {
+   "case": "sas_but_category_natural",
+   "organizacion_juridica": "SOCIEDADES POR ACCIONES SIMPLIFICADAS SAS",
+   "clase_identificacion": "NIT",
+   "categoria_matricula": "PERSONA NATURAL",
+   "expect": "BLOCK"
+  },
+  {
+   "case": "sas_with_cedula",
+   "organizacion_juridica": "SOCIEDAD LIMITADA",
+   "clase_identificacion": "CEDULA DE CIUDADANIA",
+   "categoria_matricula": "SOCIEDAD ó PERSONA JURIDICA PRINCIPAL ó ESAL",
+   "expect": "BLOCK"
+  },
+  {
+   "case": "empty_org",
+   "organizacion_juridica": null,
+   "clase_identificacion": "NIT",
+   "categoria_matricula": "SOCIEDAD ó PERSONA JURIDICA PRINCIPAL ó ESAL",
+   "expect": "BLOCK"
+  },
+  {
+   "case": "sas_ok",
+   "organizacion_juridica": "SOCIEDADES POR ACCIONES SIMPLIFICADAS SAS",
+   "clase_identificacion": "NIT",
+   "categoria_matricula": "SOCIEDAD ó PERSONA JURIDICA PRINCIPAL ó ESAL",
+   "expect": "ALLOW"
+  }
+ ],
+ "mx": [
+  {
+   "case": "persona_fisica_13",
+   "rfc": "GODE561231GR8",
+   "expect": "BLOCK"
+  },
+  {
+   "case": "moral_12",
+   "rfc": "AAA080808HL8",
+   "expect": "ALLOW"
+  },
+  {
+   "case": "garbage",
+   "rfc": "XXXX",
+   "expect": "BLOCK"
+  },
+  {
+   "case": "lowercase_moral",
+   "rfc": " aaa080808hl8 ",
+   "expect": "ALLOW"
+  }
+ ]
+}

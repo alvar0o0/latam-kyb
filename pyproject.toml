@@ -1,0 +1,35 @@
+[project]
+name = "latam-kyb"
+version = "0.1.0"
+description = "Unified deterministic LatAm Corporate KYB & Tax-Risk Engine (BR, CO, MX, CL) — LGPD & Ley 21.719 clean"
+license = "AGPL-3.0-only"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=1.1.0",
+    "fastapi>=0.115.0",
+    "httpx>=0.27.0",
+    "polars>=1.10.0",
+    "pydantic>=2.9.0",
+    "pytz>=2026.6",
+    "rich>=13.9.0",
+    "uvicorn[standard]>=0.32.0",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.115.0",
+    "pytest>=8.3.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kyb"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "--tb=short"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient` is deprecated"]

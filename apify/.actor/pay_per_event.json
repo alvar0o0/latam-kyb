@@ -1,0 +1,13 @@
+{
+  "_comment": "Free Beta pricing ($0.00) during the 14-day public smoke test. Configure the same events in Apify Console > Monetization. Only FOUND legal entities trigger company-lookup events (not_found and invalid tax IDs never trigger company-lookup).",
+  "actor-start": {
+    "eventTitle": "Actor start (Free Beta)",
+    "eventDescription": "Triggered once per run (container start and DuckDB warm-up). $0.00 during the 14-day public beta.",
+    "eventPriceUsd": 0.0
+  },
+  "company-lookup": {
+    "eventTitle": "Company lookup (Free Beta)",
+    "eventDescription": "Triggered per FOUND legal entity returned (lookup match or search result). Not-found and invalid tax IDs never trigger this event. $0.00 during the 14-day public beta.",
+    "eventPriceUsd": 0.0
+  }
+}
