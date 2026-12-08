@@ -1,5 +1,7 @@
 # latam-kyb
 
+[![Glama MCP server](https://glama.ai/mcp/servers/alvar0o0/latam-kyb/badges/score.svg)](https://glama.ai/mcp/servers/alvar0o0/latam-kyb)
+
 Deterministic, **Zero-LLM** Know-Your-Business (KYB) and tax-risk engine for Latin American **legal entities** across **Brazil** (Receita Federal CNPJ), **Colombia** (RUES), **Mexico** (SAT Art. 69-B), and **Chile** (SII).
 
 Ships four interfaces over a single local DuckDB store and Pydantic v2 contract (`LatAmCompanyRecord`):
