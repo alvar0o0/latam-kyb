@@ -20,10 +20,37 @@
       "prefill": [{"country": "BR", "tax_id": "00.000.001/0001-36"}, {"country": "MX", "tax_id": "AAA120730823"}],
       "maxItems": 1000
     },
-    "country": {"title": "Country (search mode)", "type": "string", "editor": "select", "enum": ["BR", "CO", "MX", "CL"], "sectionCaption": "Search"},
-    "query": {"title": "Name contains (search mode)", "type": "string", "editor": "textfield", "minLength": 2},
-    "riskScore": {"title": "Risk score filter (search mode)", "type": "string", "editor": "select", "enum": ["LOW", "MEDIUM", "HIGH"]},
-    "maxResults": {"title": "Max results (search mode)", "type": "integer", "editor": "number", "minimum": 1, "maximum": 100, "default": 20}
+    "country": {
+      "title": "Country (search mode)",
+      "type": "string",
+      "description": "ISO country code to search within (BR, CO, MX, or CL).",
+      "editor": "select",
+      "enum": ["BR", "CO", "MX", "CL"],
+      "sectionCaption": "Search"
+    },
+    "query": {
+      "title": "Name contains (search mode)",
+      "type": "string",
+      "description": "Substring of legal name or trade name (or exact tax ID), minimum 2 characters.",
+      "editor": "textfield",
+      "minLength": 2
+    },
+    "riskScore": {
+      "title": "Risk score filter (search mode)",
+      "type": "string",
+      "description": "Optional tax-risk severity filter (LOW, MEDIUM, or HIGH).",
+      "editor": "select",
+      "enum": ["LOW", "MEDIUM", "HIGH"]
+    },
+    "maxResults": {
+      "title": "Max results (search mode)",
+      "type": "integer",
+      "description": "Maximum number of matching entities to return (1–100).",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+    }
   },
   "required": ["mode"]
 }
