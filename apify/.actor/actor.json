@@ -8,6 +8,7 @@
   "minMemoryMbytes": 512,
   "maxMemoryMbytes": 2048,
   "input": "./input_schema.json",
+  "output": "./output_schema.json",
   "dockerfile": "../Dockerfile",
   "dockerContextDir": "../..",
   "storages": {

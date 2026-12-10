@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "LatAm KYB lookup output",
+  "description": "Dataset of deterministic KYB & tax-risk lookup results (found, not_found, invalid) with official provenance and privacy redaction status.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "KYB lookup results",
+      "description": "Default dataset containing matched legal entities, not_found records (with checksum status), and invalid entries.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
